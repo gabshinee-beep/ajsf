@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJSF — Autopsia de una Estafa | Análisis Jurídico del Sistema Fiat</title>
+<meta name="description" content="El sistema financiero global opera sobre una ficción contable. Este tratado documenta cómo el Derecho ha sido reducido a un instrumento de legitimación del expolio sistemático.">
+<meta property="og:title" content="AJSF — Autopsia de una Estafa">
+<meta property="og:description" content="Análisis Jurídico del Sistema Fiat. Una denuncia al sistema fiduciario que roba la energía vital del trabajador.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --blood: #8B1A1A;
+    --ink: #0D0D0D;
+    --ink-deep: #080808;
+    --parchment: #F0EAD8;
+    --parchment-dim: #C8BFB0;
+    --gray-mid: #6B6560;
+    --accent-red: #CC2200;
+    --accent-red-dim: rgba(204,34,0,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* GRAIN TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.25;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+  /* ═══════════════ HERO ═══════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 2rem 6rem;
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+
+  .hero::after {
+    content: 'FIAT';
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem; font-weight: 900;
+    color: rgba(201,168,76,0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.35em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 900; line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--parchment);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--gray-mid);
+    margin-bottom: 3.5rem;
+    letter-spacing: 0.03em;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-rule {
+    width: 80px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-intro {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.9; color: var(--parchment-dim);
+    max-width: 640px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-intro strong { color: var(--parchment); font-weight: 500; }
+
+  .scroll-hint {
+    margin-top: 5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.3em;
+    color: rgba(107,101,96,0.5);
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 0.6s ease both;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: rgba(107,101,96,0.3);
+  }
+
+  /* ═══════════════ TESIS ═══════════════ */
+  .tesis-section {
+    padding: 6rem 2rem;
+    max-width: 900px; margin: 0 auto;
+    border-left: 3px solid var(--blood);
+  }
+
+  .tesis-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.4em;
+    color: var(--blood); text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .tesis-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 400; font-style: italic;
+    line-height: 1.5; color: var(--parchment);
+  }
+
+  .tesis-text em {
+    color: var(--gold);
+    font-style: normal; font-weight: 700;
+    border-bottom: 1px solid rgba(201,168,76,0.4);
+    padding-bottom: 2px;
+  }
+
+  /* ═══════════════ DIVIDER ═══════════════ */
+  .chapter-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ═══════════════ NAV ═══════════════ */
+  .chapters-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    display: flex; overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chapters-nav::-webkit-scrollbar { display: none; }
+
+  .chapter-tab {
+    flex: 1; min-width: 120px;
+    background: transparent; border: none;
+    padding: 1.2rem 1rem;
+    cursor: pointer; color: inherit;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .chapter-tab:hover { background: rgba(201,168,76,0.04); }
+
+  .chapter-tab.active {
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .chapter-tab.active .ch-num { color: var(--gold); }
+
+  .ch-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.3em;
+    color: var(--gray-mid); display: block;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--parchment); line-height: 1.2;
+  }
+
+  /* ═══════════════ CHAPTER CONTENT ═══════════════ */
+  .chapter-content {
+    display: none;
+    padding: 5rem 2rem;
+    max-width: 900px; margin: 0 auto;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .chapter-content.visible { display: block; }
+
+  .ch-header { margin-bottom: 3.5rem; }
+
+  .ch-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase;
+    display: block; margin-bottom: 1.2rem;
+  }
+
+  .ch-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--parchment);
+  }
+
+  .ch-heading span { font-style: italic; color: var(--gold); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--parchment);
+    margin: 3.5rem 0 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .body-text {
+    font-size: 1.12rem; line-height: 1.95;
+    color: var(--parchment-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .body-text strong { color: var(--parchment); font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    margin: 3.5rem 0;
+    padding: 2.2rem 2rem 2.2rem 3rem;
+    border-left: 3px solid var(--gold);
+    background: rgba(201,168,76,0.04);
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '\201C';
+    position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: rgba(201,168,76,0.12);
+    line-height: 1;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-style: italic; color: var(--parchment);
+    line-height: 1.65; position: relative;
+  }
+
+  .pull-quote cite {
+    display: block; margin-top: 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.25em;
+    color: var(--gold); font-style: normal;
+  }
+
+  /* CONCEPT BOX */
+  .concept-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem 2.2rem;
+    margin: 2.5rem 0;
+  }
+
+  .concept-box-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1rem; display: block;
+  }
+
+  .concept-box p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--parchment-dim);
+  }
+
+  .concept-box p em {
+    color: var(--gold); font-style: normal;
+    font-weight: 500;
+  }
+
+  .concept-box p strong { color: var(--parchment); font-weight: 500; }
+
+  /* COMPARISON GRID */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    margin: 2.5rem 0;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .compare-cell {
+    background: var(--ink);
+    padding: 2rem;
+  }
+
+  .compare-cell-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.4em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+
+  .compare-cell-label.gold { color: var(--gold); }
+  .compare-cell-label.red { color: var(--blood); }
+
+  .compare-cell-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.8rem;
+  }
+
+  .compare-cell p {
+    font-size: 0.95rem; line-height: 1.75;
+    color: #A09890;
+  }
+
+  .compare-cell p strong { color: var(--parchment); font-weight: 500; }
+  .compare-cell p em { color: var(--parchment); font-style: italic; }
+
+  /* MECHANISMS */
+  .mechanisms { display: flex; flex-direction: column; gap: 1px; margin: 2rem 0; }
+
+  .mechanism {
+    display: flex; align-items: flex-start; gap: 2rem;
+    padding: 1.8rem 1.5rem;
+    background: rgba(255,255,255,0.015);
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .mechanism:hover {
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .mech-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2.2rem; font-weight: 700;
+    color: rgba(201,168,76,0.15);
+    line-height: 1; min-width: 3rem;
+    margin-top: 0.2rem;
+  }
+
+  .mech-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.6rem;
+  }
+
+  .mech-text {
+    font-size: 1rem; line-height: 1.75;
+    color: #A09890;
+  }
+
+  .mech-text strong { color: var(--parchment); font-weight: 500; }
+
+  /* PROCESS STEPS */
+  .process-list {
+    background: var(--ink-deep);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+  }
+
+  .process-list-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .process-step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .process-step:last-child { border-bottom: none; }
+
+  .process-step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; color: var(--gold);
+    min-width: 2rem; margin-top: 0.15rem;
+    font-weight: 700;
+  }
+
+  .process-step-num.red { color: var(--accent-red); }
+
+  .process-step p {
+    font-size: 0.98rem; line-height: 1.7;
+    color: var(--parchment-dim);
+  }
+
+  .process-step p strong { color: var(--parchment); font-weight: 500; }
+  .process-step p em { color: #E8A0A0; }
+
+  /* ALGORITHM */
+  .algorithm {
+    background: var(--ink-deep);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .algo-label {
+    font-size: 0.62rem; letter-spacing: 0.4em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 2rem; display: block;
+  }
+
+  .algo-step {
+    display: flex; gap: 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.84rem; color: #A09890;
+    line-height: 1.7;
+  }
+
+  .algo-step-n { color: var(--gold); min-width: 1.5rem; font-weight: 700; }
+
+  .algo-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+    margin: 2rem 0;
+  }
+
+  .algo-result-label {
+    font-size: 0.62rem; letter-spacing: 0.35em;
+    color: var(--accent-red); text-transform: uppercase;
+    margin-bottom: 1.2rem; display: block;
+  }
+
+  .algo-line {
+    font-size: 0.88rem;
+    color: var(--parchment-dim);
+    line-height: 2.1;
+  }
+
+  .algo-line .neg { color: var(--accent-red); }
+  .algo-line .pos { color: var(--gold); }
+  .algo-line .hl { color: var(--parchment); font-weight: 700; }
+
+  .algo-exprop {
+    margin-top: 1.8rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(139,26,26,0.12);
+    border: 1px solid rgba(139,26,26,0.3);
+    text-align: center;
+    font-size: 0.82rem;
+    color: #E8A0A0;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+
+  .algo-solution-label {
+    font-size: 0.62rem; letter-spacing: 0.35em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1rem; margin-top: 2rem; display: block;
+  }
+
+  /* LEGAL TOOLS */
+  .legal-tool {
+    display: flex; align-items: flex-start; gap: 2rem;
+    padding: 1.8rem 1.5rem;
+    background: rgba(255,255,255,0.015);
+    border-left: 2px solid transparent;
+    margin-bottom: 1px;
+    transition: all 0.2s;
+  }
+
+  .legal-tool:hover {
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .legal-tool-ref {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.08em;
+    color: var(--gold); min-width: 7rem;
+    line-height: 1.5; padding-top: 0.2rem;
+  }
+
+  .legal-tool-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--parchment); margin-bottom: 0.5rem;
+  }
+
+  .legal-tool-text {
+    font-size: 0.98rem; line-height: 1.75;
+    color: #A09890;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 4rem 2rem;
+    max-width: 900px; margin: 5rem auto 0;
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 2rem; flex-wrap: wrap;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold);
+  }
+
+  .footer-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.3em;
+    color: var(--gray-mid); text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  .footer-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; color: var(--gray-mid);
+    letter-spacing: 0.1em; line-height: 2.2;
+    text-align: right;
+  }
+
+  .footer-meta a {
+    color: var(--gold); text-decoration: none;
+  }
+
+  .footer-meta a:hover { text-decoration: underline; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 5rem 1.5rem 4rem; }
+    .hero-title { font-size: 3.5rem; }
+    .container, .tesis-section, .chapter-content, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .footer-meta { text-align: left; }
+    .ch-title { font-size: 0.78rem; }
+    .mech-num { font-size: 1.5rem; min-width: 2.5rem; }
+    .legal-tool { flex-direction: column; gap: 0.8rem; }
+  }
+
+  /* PRINT */
+  @media print {
+    .chapters-nav { display: none; }
+    .chapter-content { display: block !important; page-break-before: always; }
+    body::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+  <div class="hero">
+    <p class="hero-label">AJSF — Análisis Jurídico del Sistema Fiat</p>
+    <h1 class="hero-title">
+      AUTO<span>PSIA</span>
+      <span style="font-style:normal;color:var(--parchment);font-size:0.6em;letter-spacing:-0.01em;">DE UNA</span>
+      <span>ESTAFA</span>
+    </h1>
+    <p class="hero-subtitle">Crónica del expolio institucionalizado · Lima, 2025</p>
+    <div class="hero-rule"></div>
+    <p class="hero-intro">
+      El sistema financiero global opera sobre una <strong>ficción contable</strong> que la mayoría 
+      de los ciudadanos da por inevitable. Desde la ruptura definitiva del nexo con el oro en 1971, 
+      las monedas del mundo han perdido sistemáticamente su poder adquisitivo, 
+      transfiriendo silenciosamente riqueza desde quienes trabajan y ahorran 
+      hacia quienes controlan los mecanismos de emisión.
+      <br><br>
+      Este tratado no es una propuesta de reforma. <strong>Es una autopsia.</strong>
+    </p>
+    <p class="scroll-hint">Desplaza para leer</p>
+  </div>
+</header>
+
+<!-- TESIS -->
+<div style="max-width:900px;margin:0 auto;padding:0 2rem;">
+  <div class="tesis-section" style="padding-left:2.5rem;">
+    <span class="tesis-label">Tesis central</span>
+    <p class="tesis-text">
+      El sistema Fiat transfiere sistemáticamente 
+      <em>la energía vital del trabajador</em> —el tiempo de vida dedicado al trabajo productivo, 
+      el único activo que el ciudadano no puede recuperar una vez expropiado mediante inflación—
+      hacia las estructuras de control financiero.
+      Esta transferencia no es un efecto colateral indeseado;
+      <em>es la condición misma de funcionamiento del sistema.</em>
+    </p>
+  </div>
+</div>
+
+<div class="chapter-divider" style="margin:4rem 0 0;"></div>
+
+<!-- NAVIGATION -->
+<nav class="chapters-nav" role="navigation" aria-label="Navegación por capítulos">
+  <button class="chapter-tab active" onclick="showChapter(0)" aria-label="Capítulo I">
+    <span class="ch-num">Cap. I</span>
+    <span class="ch-title">El contrato imposible</span>
+  </button>
+  <button class="chapter-tab" onclick="showChapter(1)" aria-label="Capítulo II">
+    <span class="ch-num">Cap. II</span>
+    <span class="ch-title">El AED como ideología</span>
+  </button>
+  <button class="chapter-tab" onclick="showChapter(2)" aria-label="Capítulo III">
+    <span class="ch-num">Cap. III</span>
+    <span class="ch-title">El despojo procesal</span>
+  </button>
+  <button class="chapter-tab" onclick="showChapter(3)" aria-label="Capítulo IV">
+    <span class="ch-num">Cap. IV</span>
+    <span class="ch-title">Paradigma valorista</span>
+  </button>
+  <button class="chapter-tab" onclick="showChapter(4)" aria-label="Apéndice">
+    <span class="ch-num">Apéndice</span>
+    <span class="ch-title">El algoritmo del despojo</span>
+  </button>
+</nav>
+
+<main>
+
+  <!-- ═══════ CAP I ═══════ -->
+  <article class="chapter-content visible" id="ch0">
+    <div class="ch-header">
+      <span class="ch-eyebrow">Capítulo I</span>
+      <h2 class="ch-heading">El contrato <span>imposible</span><br>y la nulidad de origen</h2>
+    </div>
+
+    <p class="body-text">
+      La arquitectura bancaria moderna descansa sobre una violación flagrante de los principios más elementales 
+      del Derecho de Propiedad y la lógica contractual. Para comprender esta anomalía, 
+      es necesario retroceder a los fundamentos mismos de la contractología romana.
+    </p>
+
+    <p class="section-title">Depositum vs. Mutuum: la salvaguarda olvidada</p>
+
+    <p class="body-text">
+      En el derecho romano, la distinción entre estas dos figuras no era una sutileza académica, 
+      sino la salvaguarda misma de la propiedad privada. Cada figura tenía una esencia jurídica propia e irreductible.
+    </p>
+
+    <div class="compare-grid">
+      <div class="compare-cell">
+        <span class="compare-cell-label gold">Depositum</span>
+        <p class="compare-cell-title">Contrato de guarda</p>
+        <p>No había transferencia de dominio —el depositario solo obtenía la tenencia. El depositario <strong>no podía usar el bien</strong> (hacerlo constituía hurto). El depositante mantenía disponibilidad plena para exigir la devolución <em>ad nutum</em>. La causa del contrato era la seguridad, no el lucro.</p>
+      </div>
+      <div class="compare-cell">
+        <span class="compare-cell-label red">Mutuum</span>
+        <p class="compare-cell-title">Contrato de préstamo</p>
+        <p>El mutuario <strong>adquiría el dominio</strong> y se obligaba a devolver <em>tantundem eiusdem generis et qualitatis</em>. Podía usar y disponer libremente de lo recibido. La disponibilidad inmediata para el mutuante original <strong>cesaba</strong>; debía esperar el plazo acordado.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>Un mismo bien no puede estar, al mismo tiempo, en depositum —disponible para su dueño— y en mutuum —transferido en propiedad a un tercero. Es una contradicción lógica, no solo contractual.</p>
+    </div>
+
+    <p class="section-title">La mutación fraudulenta: el híbrido imposible</p>
+
+    <p class="body-text">
+      Cuando un ciudadano abre una cuenta de ahorros, firma un contrato que el ordenamiento denomina "depósito bancario". 
+      Se le dice que su dinero está disponible en todo momento. El lenguaje es el del depositum.
+    </p>
+
+    <p class="body-text">
+      Pero el banco hace algo radicalmente distinto: presta ese dinero a un tercero, reteniendo solo un pequeño porcentaje. 
+      El resultado es una <strong>disponibilidad dual</strong>: el depositante cree que puede retirar sus 100 soles; 
+      el mutuario cree que puede gastar los 90 que recibió en préstamo. Sin embargo, el banco solo tiene 10 en efectivo.
+    </p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">Principio jurídico romano</span>
+      <p><em>Impossibilium nulla obligatio est.</em> De lo imposible nadie está obligado. El Art. 219 del Código Civil peruano declara nulo el acto jurídico cuyo objeto es física o jurídicamente imposible. La disponibilidad dual es una <strong>imposibilidad física</strong>: el mismo bien no puede estar en dos lugares a la vez. Opera <em>ipso iure</em>, desde el origen, con independencia de lo que diga el legislador.</p>
+    </div>
+
+    <p class="section-title">1971: el divorcio final y la era de la deuda perpetua</p>
+
+    <p class="body-text">
+      La ruptura del nexo con el oro en 1971 no fue un evento técnico; fue la eliminación del último anclaje 
+      que permitía a la ley proteger la propiedad. Durante siglos, existía un límite duro: 
+      si un banco central abusaba de la emisión, los tenedores de billetes podían exigir oro.
+    </p>
+
+    <p class="body-text">
+      Cuando Nixon cerró la ventana del oro, eliminó el único mecanismo de disciplina externa. 
+      El resultado empírico es contundente: el dólar ha perdido aproximadamente el <strong>86% de su poder adquisitivo desde 1971</strong>. 
+      Las monedas de todo el mundo han seguido la misma trayectoria.
+    </p>
+
+    <p class="section-title">Las tres vías de creación: la física del despojo</p>
+
+    <p class="body-text">
+      El sistema Fiat opera mediante tres mecanismos interrelacionados. Cada uno, por sí solo, es una distorsión. 
+      Operando juntos, son una máquina de transferencia de riqueza.
+    </p>
+
+    <div class="mechanisms">
+      <div class="mechanism">
+        <span class="mech-num">01</span>
+        <div>
+          <p class="mech-title">Monetización del déficit</p>
+          <p class="mech-text">El Estado gasta más de lo que recauda. Financia su déficit mediante la emisión de bonos que el Banco Central adquiere creando depósitos de la nada. Este es el <strong>impuesto invisible</strong>: diluye el poder adquisitivo de todos sin que nadie vote un nuevo tributo.</p>
+        </div>
+      </div>
+      <div class="mechanism">
+        <span class="mech-num">02</span>
+        <div>
+          <p class="mech-title">Multiplicación bancaria</p>
+          <p class="mech-text">Los bancos comerciales crean depósitos nuevos ex nihilo cada vez que conceden un préstamo. No están prestando ahorros previos; están creando <strong>deuda nueva a partir de la nada contable</strong>. Esta creación distorsiona la estructura productiva al enviar señales falsas a los empresarios.</p>
+        </div>
+      </div>
+      <div class="mechanism">
+        <span class="mech-num">03</span>
+        <div>
+          <p class="mech-title">Operaciones de mercado abierto</p>
+          <p class="mech-text">La manipulación política del tipo de interés —el precio más importante de la economía— impide que el mercado coordine intertemporalmente el ahorro y la inversión. Al mantener las tasas artificialmente bajas, el banco central induce a los empresarios a invertir como si hubiera <strong>ahorro real cuando no lo hay</strong>, creando burbujas inevitables.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>Estos tres mecanismos no son fallos del sistema. Son el sistema mismo.</p>
+    </div>
+  </article>
+
+  <!-- ═══════ CAP II ═══════ -->
+  <article class="chapter-content" id="ch1">
+    <div class="ch-header">
+      <span class="ch-eyebrow">Capítulo II</span>
+      <h2 class="ch-heading">El AED como <span>ideología</span><br>de encubrimiento</h2>
+    </div>
+
+    <p class="body-text">
+      El Análisis Económico del Derecho se presenta a sí mismo como una empresa científica neutral: 
+      aplica las herramientas de la microeconomía al estudio de las normas jurídicas. 
+      Sin embargo, esta aparente neutralidad encubre una serie de supuestos no declarados que, 
+      examinados a la luz de la realidad monetaria post-1971, revelan al AED como el 
+      <strong>andamiaje ideológico del sistema Fiat</strong>.
+    </p>
+
+    <p class="section-title">El mito de los "fallos del mercado" y el enfoque del nirvana</p>
+
+    <p class="body-text">
+      El AED comete un error de origen al comparar el mundo real, dinámico e incierto, con un modelo 
+      matemático idealizado de "competencia perfecta" donde todos los agentes poseen información perfecta. 
+      Cuando la realidad no se ajusta a este dibujo —lo que ocurre siempre— el AED etiqueta el resultado 
+      como un "fallo de mercado".
+    </p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">El enfoque del Nirvana — Harold Demsetz</span>
+      <p>Comparar lo real con lo utópico para encontrar defectos en lo primero es un método que garantiza la condena sistemática del mercado, no porque el mercado sea defectuoso, sino porque el estándar de comparación es inalcanzable por definición. El mercado no es un estado estático de equilibrio perfecto. Es un <em>proceso dinámico de descubrimiento</em>.</p>
+    </div>
+
+    <p class="section-title">La asimetría de información como motor de la función empresarial</p>
+
+    <p class="body-text">
+      El AJSF sostiene exactamente lo contrario: la asimetría de información no es un fallo del mercado, 
+      <strong>sino su razón de ser</strong>. Si todos tuviéramos la misma información, no habría nada que descubrir, 
+      ningún empresario innovando, ninguna oportunidad que aprovechar. La asimetría activa la función empresarial.
+    </p>
+
+    <div class="pull-quote">
+      <p>El AED, al tratar la asimetría como una patología, revela su sesgo estatista: prefiere el burócrata que finge saberlo todo antes que el empresario que realmente descubre.</p>
+    </div>
+
+    <p class="section-title">La ignorancia inerradicable y el teorema de imposibilidad</p>
+
+    <p class="body-text">
+      Toda intervención estatal para "corregir" el mercado está condenada al fracaso debido a la 
+      ignorancia inerradicable del regulador. Como demostraron Mises y Hayek, la información necesaria 
+      para asignar recursos eficientemente no es un dato que pueda ser recolectado por una agencia central; 
+      surge espontáneamente del proceso de mercado.
+    </p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">Teorema de la imposibilidad — Mises / Hayek / Huerta de Soto</span>
+      <p>El regulador monetario no sabe cuál es la tasa de interés "correcta" porque esa tasa no existe fuera del mercado. No es que sea difícil de calcular; es que <strong>no es calculable por ningún método científico</strong> porque depende de las valoraciones subjetivas de millones de agentes. Al imponer una tasa artificialmente baja, el banco central envía señales falsas a los empresarios.</p>
+    </div>
+
+    <p class="section-title">Ética vs. eficiencia: el punto de partida</p>
+
+    <p class="body-text">
+      El AED invierte el orden lógico de la justicia. Sostiene que "lo eficiente es justo" 
+      (criterio de Kaldor-Hicks): una distribución de recursos es aceptable si los ganadores 
+      podrían compensar teóricamente a los perdedores. La justicia se convierte en un subproducto 
+      de un cálculo de costes y beneficios.
+    </p>
+
+    <p class="body-text">
+      El AJSF afirma exactamente lo contrario: <strong>lo que es éticamente justo es lo que resulta ser dinámicamente eficiente</strong>. 
+      La ética es el punto de partida, no una consecuencia. La eficiencia no es la excusa para violar el derecho; 
+      es la consecuencia natural de respetar la justicia.
+    </p>
+
+    <div class="pull-quote">
+      <p>Un juez que aplica el nominalismo porque es "eficiente" está cometiendo una injusticia. La verdadera eficiencia —la que no requiere volver a litigar lo mismo— nace de una sentencia que restituye el valor real, no el número nominal.</p>
+    </div>
+  </article>
+
+  <!-- ═══════ CAP III ═══════ -->
+  <article class="chapter-content" id="ch2">
+    <div class="ch-header">
+      <span class="ch-eyebrow">Capítulo III</span>
+      <h2 class="ch-heading">La arquitectura del <span>despojo</span><br>procesal</h2>
+    </div>
+
+    <p class="body-text">
+      La economía global no es un mercado libre. Es una estructura de poder centralizada donde el Estado 
+      y los grandes gestores de activos operan en una simbiosis destructiva que el AED ha legitimado 
+      intelectualmente y el Derecho Procesal ha ejecutado técnicamente.
+    </p>
+
+    <p class="section-title">El ciclo de retroalimentación de la deuda</p>
+
+    <p class="body-text">
+      Los grandes gestores de activos —BlackRock, Vanguard, State Street— poseen un acceso privilegiado 
+      a la liquidez que emana de la Reserva Federal. Son los "distribuidores primarios" que compran bonos 
+      directamente del Tesoro antes de que lleguen al mercado secundario. 
+      <strong>Reciben el dinero nuevo antes de que su valor sea diluido por la inflación.</strong> 
+      Este es el efecto Cantillon aplicado a escala institucional.
+    </p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">El neomonopolio financiero</span>
+      <p>Este capital se transforma en participaciones dominantes (entre el 3% y el 10%) en aproximadamente el 95% de las empresas del Fortune 500. Esto crea un neomonopolio donde <strong>los mismos inversores institucionales controlan a todos los competidores</strong> en sectores críticos: energía, farmacéuticas, medios de comunicación, banca, tecnología. La competencia se vuelve una simulación controlada por los mismos dueños finales.</p>
+    </div>
+
+    <p class="section-title">El efecto Cantillon procesal</p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">Concepto propio del AJSF</span>
+      <p>El efecto Cantillon clásico describe cómo el dinero nuevo beneficia a quienes lo reciben primero. El AJSF identifica una variante específica dentro del Poder Judicial: las grandes corporaciones tienen acceso a <em>líneas de crédito barato</em> y pueden financiar litigios indefinidos. Cuanto más dura el proceso, más se erosiona el valor real de la condena. <strong>El tiempo judicial trabaja a favor del deudor con acceso a liquidez.</strong></p>
+    </div>
+
+    <p class="section-title">El tractor del nominalismo</p>
+
+    <p class="body-text">
+      Steinbeck, en <em>Las uvas de la ira</em>, describió cómo el trabajador agrícola desposeído no ve al banco 
+      que le quitó su tierra. Solo ve el tractor. En el sistema Fiat, el tractor es el nominalismo judicial: 
+      el Art. 1234 del Código Civil, que establece que las obligaciones dinerarias se pagan en la cantidad 
+      nominal convenida, sin ajuste por inflación.
+    </p>
+
+    <div class="process-list">
+      <p class="process-list-label">El proceso del expolio — paso a paso</p>
+      <div class="process-step">
+        <span class="process-step-num">01</span>
+        <p>El acreedor presta o invierte una cantidad de dinero con un <strong>valor real determinado</strong>.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">02</span>
+        <p>El deudor no paga. El acreedor demanda.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">03</span>
+        <p>El proceso dura años. En muchos países, el promedio supera los <strong>3 o 4 años</strong>.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">04</span>
+        <p>Durante ese tiempo, la inflación <strong>licúa el valor real</strong> de la deuda.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num">05</span>
+        <p>El juez condena a pagar la cantidad nominal más un interés legal simbólico sistemáticamente <strong>por debajo de la inflación real</strong>.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-step-num red">06</span>
+        <p>El acreedor "gana" el juicio, pero en términos reales <em>pierde poder adquisitivo</em>. El juez no ve el resultado material. Ve el número, no el valor.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>El ciudadano que recibe su sentencia estimatoria no comprende por qué, después de haber "ganado", siente que ha perdido. La respuesta es que el sistema judicial no le ha devuelto el valor real, solo el número nominal.</p>
+    </div>
+  </article>
+
+  <!-- ═══════ CAP IV ═══════ -->
+  <article class="chapter-content" id="ch3">
+    <div class="ch-header">
+      <span class="ch-eyebrow">Capítulo IV</span>
+      <h2 class="ch-heading">El paradigma <span>valorista</span><br>del AJSF</h2>
+    </div>
+
+    <p class="body-text">
+      La soberanía financiera es el último acto de dignidad ante el colapso. 
+      Frente a la ficción del nominalismo, el AJSF propone la restitución del valor real como eje del derecho.
+    </p>
+
+    <div class="pull-quote">
+      <p>El error fundamental del nominalismo es ontológico: confunde la representación —el número— con la realidad —el valor. Cuando un acreedor presta 10,000 soles, no está entregando un número abstracto. Está entregando poder adquisitivo: la capacidad de comprar una canasta de bienes y servicios.</p>
+    </div>
+
+    <p class="section-title">El juez como garante de la justicia conmutativa</p>
+
+    <p class="body-text">
+      La justicia conmutativa rige los intercambios entre particulares: exige que la prestación y 
+      la contraprestación sean equivalentes. En un contrato de préstamo, la equivalencia significa 
+      que el deudor debe devolver <strong>el mismo valor real que recibió</strong>. No más, no menos.
+    </p>
+
+    <p class="body-text">
+      El AJSF propone que el juez tiene el <strong>deber de indexar de oficio</strong> cuando la inflación supera 
+      el umbral de desnaturalización del contrato. No se trata de una facultad discrecional; 
+      es la única interpretación compatible con la tutela jurisdiccional efectiva y la prohibición del enriquecimiento injusto.
+    </p>
+
+    <p class="section-title">Las herramientas legales ya existen</p>
+
+    <p class="body-text">
+      El paradigma valorista no requiere una reforma legislativa. Las herramientas ya están en los códigos. 
+      Lo que falta es la voluntad de aplicarlas con los ojos abiertos a la realidad monetaria.
+    </p>
+
+    <div class="legal-tool">
+      <span class="legal-tool-ref">ART. 1235-1236<br>CÓDIGO CIVIL</span>
+      <div>
+        <p class="legal-tool-title">Reajuste del valor</p>
+        <p class="legal-tool-text">El valor de la prestación debe calcularse al momento del pago. El juez puede reajustar la deuda cuando exista una desproporción manifiesta entre el valor nominal y el valor real. No es excepción exótica; en moneda degradada, debería ser la regla.</p>
+      </div>
+    </div>
+
+    <div class="legal-tool">
+      <span class="legal-tool-ref">ART. 139.3<br>CONST. PERUANA</span>
+      <div>
+        <p class="legal-tool-title">Tutela jurisdiccional efectiva</p>
+        <p class="legal-tool-text">No se satisface con una sentencia formalmente estimatoria. Se satisface cuando el derecho material reconocido se traduce en una restitución real del valor expropiado. Una condena nominal cuyo poder adquisitivo es la mitad del original no es tutela efectiva: es tutela ilusoria.</p>
+      </div>
+    </div>
+
+    <div class="legal-tool">
+      <span class="legal-tool-ref">IURA<br>NOVIT CURIA</span>
+      <div>
+        <p class="legal-tool-title">Deber de integrar el ordenamiento</p>
+        <p class="legal-tool-text">Faculta —y en ciertos contextos obliga— al juez a integrar el ordenamiento jurídico para proteger los principios superiores. El nominalismo fue diseñado para monedas estables. Aplicarlo a una moneda que se degrada permanentemente es una traición a la función judicial.</p>
+      </div>
+    </div>
+
+    <div class="legal-tool">
+      <span class="legal-tool-ref">CONTROL<br>DIFUSO</span>
+      <div>
+        <p class="legal-tool-title">Inaplicación por inconstitucionalidad concreta</p>
+        <p class="legal-tool-text">El Art. 1234 no es inconstitucional en abstracto. Pero su aplicación en un contexto de inflación persistente sí vulnera el derecho a la propiedad privada. El juez que lo inaplica en un caso concreto no declara la nulidad de la ley; realiza el control difuso que la Constitución le autoriza.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>El juez que no indexa cuando la degradación monetaria es evidente no está siendo "neutral": está siendo cómplice de una transferencia de riqueza que la ley no puede haber querido proteger.</p>
+    </div>
+  </article>
+
+  <!-- ═══════ APÉNDICE ═══════ -->
+  <article class="chapter-content" id="ch4">
+    <div class="ch-header">
+      <span class="ch-eyebrow">Apéndice práctico</span>
+      <h2 class="ch-heading">El <span>algoritmo</span><br>del despojo</h2>
+    </div>
+
+    <p class="body-text">
+      La degradación del poder adquisitivo no tiene como causa principal la "subida de precios". 
+      La subida de precios es una consecuencia. La causa es la expansión de la masa monetaria 
+      mediante las tres vías descritas en el Capítulo I.
+    </p>
+
+    <div class="concept-box">
+      <span class="concept-box-label">Fundamento metodológico del AJSF</span>
+      <p>El parámetro para restituir el valor real de una obligación dineraria no puede ser un índice de precios al consumidor (IPC), que mide efectos parciales y manipulables metodológicamente. El parámetro debe ser la <em>expansión de la masa monetaria M2 (o M3)</em> durante el período del litigio. El ajuste por M2 no mide la "inflación de precios" (efecto); mide la dilución de la moneda (causa). Es la única forma de restituir el valor real <strong>sin legitimar las métricas del sistema que denunciamos</strong>.</p>
+    </div>
+
+    <div class="algorithm">
+      <span class="algo-label">Supuesto ilustrativo</span>
+
+      <div class="algo-step"><span class="algo-step-n">01</span><span>1 de enero del año base: el acreedor A presta 10,000 unidades monetarias al deudor B.</span></div>
+      <div class="algo-step"><span class="algo-step-n">02</span><span>B no paga. El proceso civil dura 4 años.</span></div>
+      <div class="algo-step"><span class="algo-step-n">03</span><span>Durante esos 4 años, la masa monetaria M2 se ha expandido acumuladamente un 40% (realista para sistemas Fiat con déficits persistentes).</span></div>
+      <div class="algo-step"><span class="algo-step-n">04</span><span>El juez (nominalismo) condena a pagar 10,000 + interés legal simbólico del 6% anual.</span></div>
+
+      <div class="algo-divider"></div>
+      <span class="algo-result-label">Resultado del nominalismo puro</span>
+
+      <div class="algo-line">Total nominal pagado: <span class="pos">12,400 UM</span></div>
+      <div class="algo-line">Valor real recibido: 12,400 ÷ 1.40 = <span class="neg">8,857 UM del año base</span></div>
+      <div class="algo-line">Pérdida de poder adquisitivo: <span class="neg">−11.4%</span></div>
+
+      <div class="algo-exprop">
+        Expropiación judicial: <strong>1,600 unidades monetarias</strong> transferidas del acreedor al deudor<br>
+        mediante la combinación de expansión monetaria y nominalismo procesal.
+      </div>
+
+      <div class="algo-divider"></div>
+      <span class="algo-solution-label">En justicia conmutativa — paradigma AJSF</span>
+
+      <div class="algo-line">Capital actualizado por M2: 10,000 × 1.40 = <span class="pos">14,000 UM</span></div>
+      <div class="algo-line">+ interés real calculado sobre ese capital ajustado.</div>
+      <div class="algo-line" style="margin-top:1rem;color:#888;font-size:0.78rem;">Base legal: Art. 1235-1236 CC + tutela jurisdiccional efectiva (Art. 139.3 Const.)<br>No se requiere nueva ley. Las herramientas ya existen.</div>
+    </div>
+
+    <div class="pull-quote">
+      <p>El nominalismo procesal no es una regla técnica neutral. Es una máquina de expropiación que utiliza la expansión monetaria como variable de transferencia de riqueza. El juez que aplica el reajuste no debe usar índices de precios oficiales, que miden consecuencias manipulables. Debe usar la expansión de la masa monetaria M2: la causa directa de la dilución del poder adquisitivo.</p>
+    </div>
+
+    <div class="concept-box" style="border-color:rgba(139,26,26,0.3);background:rgba(139,26,26,0.05);">
+      <span class="concept-box-label" style="color:var(--blood);">Conclusión del AJSF</span>
+      <p>Así, la restitución del valor real no legitima las métricas del enemigo. <strong>Ataca directamente la raíz del despojo.</strong></p>
+    </div>
+  </article>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-brand">AJSF</p>
+    <p class="footer-sub">Análisis Jurídico del Sistema Fiat</p>
+  </div>
+  <div class="footer-meta">
+    <p>Autopsia de una estructura de expolio</p>
+    <p>Lima, Perú · 2025</p>
+    <p style="margin-top:0.8rem;color:rgba(107,101,96,0.4);">Paucar Pereda · Universidad de Lima</p>
+  </div>
+</footer>
+
+<script>
+  function showChapter(n) {
+    document.querySelectorAll('.chapter-content').forEach(function(el, i) {
+      el.classList.toggle('visible', i === n);
+    });
+    document.querySelectorAll('.chapter-tab').forEach(function(el, i) {
+      el.classList.toggle('active', i === n);
+    });
+    document.querySelector('.chapters-nav').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Smooth reveal on scroll
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.mechanism, .legal-tool, .process-step, .compare-cell').forEach(function(el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
